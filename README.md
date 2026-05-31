@@ -13,47 +13,19 @@
 ## 项目架构
 
 ```mermaid
-graph TB
-    subgraph Client["客户端"]
-        Browser["浏览器<br/>localhost:5173"]
-    end
+graph LR
+    Browser["浏览器"] --> Nginx["Nginx :80"]
+    Nginx --> Vue["Vue 3 前端"]
 
-    subgraph Frontend["前端层"]
-        Nginx["Nginx<br/>:80 (生产)"]
-        Vue["Vue 3 + Element Plus<br/>管理后台 SPA"]
-    end
+    Vue --> SB["Spring Boot :8080"]
+    Vue --> AI["FastAPI AI服务 :8000"]
 
-    subgraph Backend["后端层"]
-        SB["Spring Boot 3.3<br/>:8080"]
-        AI["Python FastAPI<br/>AI 服务 :8000"]
-    end
+    SB --> MySQL[("MySQL :3306")]
+    SB --> Redis[("Redis :6379")]
+    SB --> RabbitMQ[("RabbitMQ :5672")]
 
-    subgraph External["外部服务"]
-        DS["DeepSeek API<br/>deepseek-chat"]
-    end
-
-    subgraph Data["数据层"]
-        MySQL[("MySQL 8.0<br/>:3306")]
-        Redis[("Redis 7<br/>:6379")]
-        RabbitMQ[("RabbitMQ<br/>:5672")]
-    end
-
-    Browser --> Vue
-    Browser --> Nginx
-    Nginx --> Vue
-    Vue -->|"/api/*"| SB
-    Vue -->|"/api/ai/*"| AI
-    AI -->|Chat Completion| DS
-    SB -->|AI 服务调用| AI
-    SB -->|MyBatis-Plus| MySQL
-    SB -->|缓存| Redis
-    SB -->|消息队列| RabbitMQ
-
-    style Client fill:#e6f7ff,stroke:#1890ff
-    style Frontend fill:#f6ffed,stroke:#52c41a
-    style Backend fill:#fff7e6,stroke:#fa8c16
-    style External fill:#f9f0ff,stroke:#722ed1
-    style Data fill:#fff1f0,stroke:#f5222d
+    AI --> DS["DeepSeek API"]
+    SB -.-> AI
 ```
 
 ---
