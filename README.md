@@ -129,7 +129,7 @@ aidianshang/
 
 ## 启动方式
 
-### 演示模式（推荐，面试就用这个）
+### 演示模式
 
 ```bash
 # 终端 1：启动 AI 服务
@@ -145,9 +145,9 @@ npm run dev
 
 打开 http://localhost:5173 ，账号 admin / admin123。
 
-> 演示模式下，商品和订单数据存储在浏览器 localStorage 中，支持完整 CRUD。AI 功能需要配置 DeepSeek API Key（`.env` 文件），AI 服务依赖 Python 3.12。
+> 演示模式下，商品和订单数据存储在浏览器 localStorage 中，支持完整 CRUD。AI 功能需要配置 DeepSeek API Key，AI 服务依赖 Python 3.12。
 
-### 完整生产模式（Docker Compose）
+### 完整生产模式
 
 ```bash
 # 1. 配置 API Key
