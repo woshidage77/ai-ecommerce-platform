@@ -1,0 +1,26 @@
+﻿# Java
+target/
+*.class
+*.jar
+*.war
+*.log
+.idea/
+*.iml
+
+# Node
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
